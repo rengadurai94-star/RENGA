@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import ArtImage from "./ArtImage";
 import { about, spaces } from "@/content/site";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { buildReveal, showRevealed } from "@/lib/reveal";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { scrubReveal, showRevealed } from "@/lib/reveal";
 
 const garden = spaces.find((s) => s.id === "garden")!.image;
 
@@ -66,10 +66,7 @@ export default function About() {
               scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true },
             },
           );
-          el.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
-            const tl = buildReveal(group);
-            ScrollTrigger.create({ trigger: group, start: "top 82%", onEnter: () => tl.play(), onLeaveBack: () => tl.reverse() });
-          });
+          el.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => scrubReveal(group));
         },
       );
     },

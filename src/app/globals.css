@@ -129,29 +129,12 @@ body {
   transform-origin: left center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero-clip {
-    clip-path: inset(26% 34% 26% 34%);
-  }
-  .js .hero-char {
-    transform: translate3d(0, 108%, 0);
-  }
-  .js .hero-fade {
-    opacity: 0;
-    visibility: hidden;
-  }
-  .js .hero-rule {
-    transform: scaleX(0);
-  }
+/* The house film: only the entrance shows until the scroll timeline takes over. */
+.js .sc-layer[data-later] {
+  visibility: hidden;
 }
-
-@keyframes cue {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
+.js .sc-copy[data-later] {
+  opacity: 0;
 }
 
 /* ------------------------------------------------------------------ media */
@@ -174,19 +157,6 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   background-size: 180px 180px;
   mix-blend-mode: overlay;
-}
-
-/* ------------------------------------------------------------------ sticky stack */
-
-.stack-track {
-  position: relative;
-}
-
-.stack-panel {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
 }
 
 @layer components {

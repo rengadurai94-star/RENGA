@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, EASE } from "./gsap";
+import { gsap, ScrollTrigger, EASE } from "./gsap";
 
 /**
  * Builds a paused reveal timeline for everything inside `scope` that carries a
@@ -28,6 +28,34 @@ export function buildReveal(scope: Element, opts: { delay?: number; stagger?: nu
     );
   // Tabbing into content that has not been scrolled to yet shows it at once.
   scope.addEventListener("focusin", () => tl.progress(1), { once: true });
+  return tl;
+}
+
+/**
+ * Ties a reveal to the scroll position: it plays forward as `trigger` rises
+ * through the lower part of the screen and runs back when scrolled away, with
+ * no timing of its own. Tabbing into it reveals it fully and lets go of the scroll.
+ */
+export function scrubReveal(
+  scope: Element,
+  opts: { trigger?: Element; start?: string; end?: string } = {},
+) {
+  const tl = buildReveal(scope);
+  const st = ScrollTrigger.create({
+    trigger: opts.trigger ?? scope,
+    start: opts.start ?? "top 90%",
+    end: opts.end ?? "top 50%",
+    scrub: 1,
+    animation: tl,
+  });
+  scope.addEventListener(
+    "focusin",
+    () => {
+      st.kill();
+      tl.progress(1);
+    },
+    { once: true },
+  );
   return tl;
 }
 

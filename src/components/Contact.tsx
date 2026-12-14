@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import ArtImage from "./ArtImage";
 import { brand, contact } from "@/content/site";
 import { validateEnquiry, type FieldErrors } from "@/lib/enquiry";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { buildReveal, showRevealed } from "@/lib/reveal";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { scrubReveal, showRevealed } from "@/lib/reveal";
 import { useScrollState } from "./ScrollProvider";
 
 type Status = "idle" | "sending" | "sent" | "error" | "preview";
@@ -34,10 +34,7 @@ export default function Contact() {
             showRevealed(el);
             return;
           }
-          el.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((g) => {
-            const tl = buildReveal(g);
-            ScrollTrigger.create({ trigger: g, start: "top 85%", onEnter: () => tl.play(), onLeaveBack: () => tl.reverse() });
-          });
+          el.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((g) => scrubReveal(g));
           gsap.fromTo(
             el.querySelector(".contact-photo"),
             { yPercent: -12, scale: 1.15 },

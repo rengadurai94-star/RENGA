@@ -56,8 +56,8 @@ export type Space = {
   lines: string[];
   caption: string;
   materials: string[];
-  /** Where the title sits over the photograph. */
-  align: "bottom-left" | "bottom-right" | "top-left" | "top-right" | "center";
+  /** Where the title sits over the photograph (the positions alternate room by room). */
+  align: "bottom-left" | "bottom-right" | "top-left" | "top-right" | "right" | "center";
   image: Img;
 };
 
@@ -69,7 +69,7 @@ export const spaces: Space[] = [
     lines: ["The Living", "Space"],
     caption: "Low, light and unhurried — a room arranged around the afternoon sun.",
     materials: ["White oak", "Limewash", "Travertine"],
-    align: "bottom-left",
+    align: "top-left",
     image: {
       src: "/images/living.jpg",
       ...L,
@@ -86,7 +86,7 @@ export const spaces: Space[] = [
     lines: ["The Dining", "Room"],
     caption: "A long oak table beneath an arched threshold, made for slow evenings.",
     materials: ["Solid oak", "Washed linen", "Hand-thrown ceramics"],
-    align: "bottom-right",
+    align: "top-right",
     image: {
       src: "/images/dining.jpg",
       ...L,
@@ -103,7 +103,7 @@ export const spaces: Space[] = [
     lines: ["The", "Kitchen"],
     caption: "Quiet joinery, honed stone and a fluted island at the heart of the home.",
     materials: ["Rift oak", "Honed travertine", "Blackened steel"],
-    align: "top-left",
+    align: "bottom-left",
     image: {
       src: "/images/kitchen.jpg",
       ...L,
@@ -120,7 +120,7 @@ export const spaces: Space[] = [
     lines: ["The Primary", "Suite"],
     caption: "Softness layered in linen and oak, with daylight filtered through sheer.",
     materials: ["Oak panelling", "Washed linen", "Walnut"],
-    align: "bottom-left",
+    align: "right",
     image: {
       src: "/images/suite.jpg",
       ...L,
@@ -137,7 +137,7 @@ export const spaces: Space[] = [
     lines: ["The Garden", "Room"],
     caption: "Where the house loosens into the landscape beneath a slatted timber canopy.",
     materials: ["Travertine", "Oak pergola", "Olive & agave"],
-    align: "top-right",
+    align: "top-left",
     image: {
       src: "/images/garden.jpg",
       ...L,

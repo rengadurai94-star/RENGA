@@ -1,13 +1,11 @@
 import ScrollProvider from "@/components/ScrollProvider";
 import SiteHeader from "@/components/SiteHeader";
 import SectionIndicator, { SectionCounter } from "@/components/SectionIndicator";
-import Hero from "@/components/Hero";
-import SpaceChapter from "@/components/SpaceChapter";
+import Showcase from "@/components/Showcase";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
-import { spaces } from "@/content/site";
 
 export default function Home() {
   return (
@@ -22,11 +20,8 @@ export default function Home() {
       <SectionIndicator />
       <SectionCounter />
       <main id="main" tabIndex={-1} className="outline-none">
-        {/* 01 — the entrance, then 02–08: the house, room by room */}
-        <Hero />
-        {spaces.map((space) => (
-          <SpaceChapter key={space.id} space={space} />
-        ))}
+        {/* 01–08: the entrance and the house, room by room, as one scroll-driven film */}
+        <Showcase />
         {/* 09–12 */}
         <About />
         <Projects />

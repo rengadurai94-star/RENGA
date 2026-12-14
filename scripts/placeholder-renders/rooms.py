@@ -541,11 +541,12 @@ def scene_grandview(cam="main"):
     box("poolrim", (W + 30, 0.4, 0.4), (W / 2, D + 7.5, -0.2), m["trav"], 0)
     # sea + coastline
     plane("sea", 8000, 8000, (0, 4000 + D + 10, -45), mat_water("#3D5A66", 0.03, 0.12))
-    hz = mat_ground("#7F8670", "#9A9A80", scale=0.01)
-    terrain("headlandL", 1400, (-560, D + 700, -60), res=140, amp=150, freq=0.0022, mat=hz, seed=3,
-            falloff=lambda x, y: max(0.0, min(1.0, (-x + 380) / 420)))
-    terrain("headlandR", 1600, (760, D + 1300, -60), res=140, amp=170, freq=0.002, mat=hz, seed=9,
-            falloff=lambda x, y: max(0.0, min(1.0, (x + 420) / 420)))
+    # distant headlands: smooth, low and hazed toward the sky colour
+    hz = mat_ground("#76837C", "#8E9A92", scale=0.01)
+    terrain("headlandL", 1400, (-560, D + 700, -60), res=220, amp=175, freq=0.0022, mat=hz, seed=3,
+            falloff=lambda x, y: max(0.0, min(1.0, (-x + 380) / 420)), octaves=3, rough=0.35)
+    terrain("headlandR", 1600, (760, D + 1300, -60), res=220, amp=195, freq=0.002, mat=hz, seed=9,
+            falloff=lambda x, y: max(0.0, min(1.0, (x + 420) / 420)), octaves=3, rough=0.35)
     for i, (tx, ty) in enumerate(((-6, D + 4), (W + 5, D + 3.5))):
         olive_tree(f"tt{i}", (tx, ty, 0), 6.0, 2.8, seed=91 + i, leaf_mat=m["olive"], bark_mat=m["bark"],
                    n_leaves=20000, trunk_r=0.16, leaf=(0.13, 0.04))

@@ -1017,14 +1017,14 @@ def blade_plant(name, base, n=26, height=0.9, width=0.05, mat=None, seed=2, spla
     return obj
 
 
-def terrain(name, size, loc, res=120, amp=20.0, freq=0.01, mat=None, seed=0, falloff=None):
+def terrain(name, size, loc, res=120, amp=20.0, freq=0.01, mat=None, seed=0, falloff=None, octaves=5, rough=0.5):
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=res, y_segments=res, size=size / 2)
     off = Vector((seed * 13.7, seed * 7.1, 0))
     for v in bm.verts:
         p = Vector((v.co.x * freq, v.co.y * freq, 0)) + off
-        h = noise.fractal(p, 0.5, 2.0, 5) * amp
+        h = noise.fractal(p, rough, 2.0, octaves) * amp
         if falloff:
             h *= falloff(v.co.x, v.co.y)
         v.co.z = h

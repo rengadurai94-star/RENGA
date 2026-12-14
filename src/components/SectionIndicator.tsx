@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { sectionIndex } from "@/content/site";
+import { sectionIndex, spaces } from "@/content/site";
 import { useScrollState } from "./ScrollProvider";
 
 /**
@@ -54,17 +54,22 @@ export default function SectionIndicator() {
   );
 }
 
-/** Large current-section counter, bottom-right on desktop. */
+/**
+ * Current-section counter, bottom-left on desktop. Shown only over the
+ * full-bleed photographs (Hero to Grand View); from About onwards the text
+ * runs to the bottom of the screen, so it steps aside and the rail carries on.
+ */
 export function SectionCounter() {
   const { active } = useScrollState();
   const s = sectionIndex[active];
   const light = s?.theme === "light";
+  const overImage = active <= spaces.length;
   return (
     <div
       aria-hidden
-      className={`pointer-events-none fixed bottom-[calc(var(--gutter)*0.6)] left-[var(--gutter)] z-40 hidden items-center gap-3 overflow-hidden transition-colors duration-700 lg:flex ${
+      className={`pointer-events-none fixed bottom-[calc(var(--gutter)*0.6)] left-[var(--gutter)] z-40 hidden items-center gap-3 overflow-hidden transition-[color,opacity] duration-700 lg:flex ${
         light ? "text-charcoal" : "text-bone"
-      }`}
+      } ${overImage ? "opacity-100" : "opacity-0"}`}
     >
       <span className="micro num relative block h-4 w-5 overflow-hidden">
         <AnimatePresence initial={false} mode="popLayout">

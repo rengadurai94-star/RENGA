@@ -8,7 +8,10 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { buildReveal, showRevealed } from "@/lib/reveal";
 import { useScrollState } from "./ScrollProvider";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "preview";
+
+/** Static prototype build (no server): the form validates but never sends. */
+const STATIC_PREVIEW = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
@@ -68,6 +71,10 @@ export default function Contact() {
     if (Object.keys(errs).length) {
       const first = Object.keys(errs)[0];
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    if (STATIC_PREVIEW) {
+      setStatus("preview");
       return;
     }
     setStatus("sending");
@@ -172,15 +179,28 @@ export default function Contact() {
         </div>
 
         <div data-reveal-group className="lg:col-span-5 lg:col-start-8">
-          {status === "sent" ? (
+          {status === "sent" || status === "preview" ? (
             <div role="status" className="flex h-full flex-col justify-center gap-6 py-10">
               <span className="block h-px w-16 bg-bone/60" />
-              <p className="text-[clamp(1.8rem,3vw,2.8rem)] font-extralight leading-tight tracking-[-0.03em]">
-                Thank you. Your enquiry is with the studio.
-              </p>
-              <p className="max-w-[40ch] text-bone/75">We&rsquo;ll be in touch within two working days to arrange a first conversation.</p>
+              {status === "sent" ? (
+                <>
+                  <p className="text-[clamp(1.8rem,3vw,2.8rem)] font-extralight leading-tight tracking-[-0.03em]">
+                    Thank you. Your enquiry is with the studio.
+                  </p>
+                  <p className="max-w-[40ch] text-bone/75">We&rsquo;ll be in touch within two working days to arrange a first conversation.</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-[clamp(1.8rem,3vw,2.8rem)] font-extralight leading-tight tracking-[-0.03em]">
+                    Your enquiry is complete, but it has not been sent.
+                  </p>
+                  <p className="max-w-[40ch] text-bone/75">
+                    This prototype link can&rsquo;t send messages. On the live site, the enquiry goes straight to the studio.
+                  </p>
+                </>
+              )}
               <button type="button" onClick={() => setStatus("idle")} className="eyebrow self-start border-b border-bone/40 pb-1">
-                Send another enquiry
+                {status === "sent" ? "Send another enquiry" : "Back to the form"}
               </button>
             </div>
           ) : (

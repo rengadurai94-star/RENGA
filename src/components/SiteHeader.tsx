@@ -37,7 +37,16 @@ export default function SiteHeader() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-700 ${light ? "text-charcoal" : "text-bone"}`}
       >
-        <div className="flex h-16 items-center justify-between px-[var(--gutter)] md:h-[4.5rem]">
+        {/* Soft backdrop so text scrolling beneath never collides with the header. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[150%]">
+          <div
+            className={`absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/35 to-transparent transition-opacity duration-700 ${light ? "opacity-0" : "opacity-100"}`}
+          />
+          <div
+            className={`absolute inset-0 bg-gradient-to-b from-bone from-35% via-bone/70 to-transparent transition-opacity duration-700 ${light ? "opacity-100" : "opacity-0"}`}
+          />
+        </div>
+        <div className="relative flex h-16 items-center justify-between px-[var(--gutter)] md:h-[4.5rem]">
           <button
             type="button"
             onClick={() => go("home")}
@@ -97,7 +106,7 @@ export default function SiteHeader() {
           </div>
         </div>
         {/* page progress hairline */}
-        <div aria-hidden className="h-px w-full bg-current/10">
+        <div aria-hidden className="relative h-px w-full bg-current/10">
           <div className="h-px w-full origin-left bg-current/60" style={{ transform: "scaleX(var(--page-progress, 0))" }} />
         </div>
       </header>

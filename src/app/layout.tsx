@@ -14,6 +14,14 @@ export const metadata: Metadata = {
   title: "Urban Mark Interiors — Architectural interiors, composed in light",
   description:
     "Urban Mark Interiors is an interior architecture studio for private residences, villas and hospitality spaces. A walk through the house, room by room.",
+  ...(process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1"
+    ? {
+        other: {
+          "claude:search":
+            "A prototype of the Urban Mark Interiors website: a full-screen, scroll-driven walk through a house, room by room, with large architectural photographs and oversized titles. Followed by the studio, featured projects, services and an enquiry form. Warm off-white, charcoal, sand and oak tones.",
+        },
+      }
+    : {}),
   openGraph: {
     title: "Urban Mark Interiors",
     description: "Architectural interiors, composed in light.",

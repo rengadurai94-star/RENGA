@@ -34,12 +34,14 @@ export default function ArtImage({
     ...(eager ? { fetchPriority: "high" as const } : {}),
   };
   const {
-    props: { srcSet: desktop, ...rest },
+    props: { srcSet, ...rest },
   } = getImageProps({ ...common, src: image.src, width: image.width, height: image.height });
-  const mobileSet = image.mobile
-    ? getImageProps({ ...common, src: image.mobile.src, width: image.mobile.width, height: image.mobile.height })
-        .props.srcSet
+  // With unoptimized images (static preview build) there is no srcSet: fall back to the file itself.
+  const desktop = srcSet ?? rest.src;
+  const mobileProps = image.mobile
+    ? getImageProps({ ...common, src: image.mobile.src, width: image.mobile.width, height: image.mobile.height }).props
     : undefined;
+  const mobileSet = mobileProps && (mobileProps.srcSet ?? mobileProps.src);
 
   return (
     <picture>

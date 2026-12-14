@@ -25,6 +25,18 @@ npm run build && npm start   # production build
 npm run lint
 ```
 
+### Static prototype
+
+```bash
+node scripts/build-static-preview.mjs   # writes .next-preview/
+```
+
+Builds a self-contained copy that runs from any folder or sub-path, with no
+server: open `.next-preview/index.html` through any static host. This is the
+copy behind the shareable prototype link. It has no enquiry endpoint, so the
+form validates but tells the visitor it was not sent. Images that are not
+rendered yet are filled with stand-ins in that copy only.
+
 Requires Node 20+. Built on Next.js 16 (App Router), React 19, Tailwind CSS v4,
 GSAP 3 with ScrollTrigger, Lenis and Framer Motion. The typeface is
 Albert Sans, served through `next/font`.

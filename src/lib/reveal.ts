@@ -18,13 +18,16 @@ export function buildReveal(scope: Element, opts: { delay?: number; stagger?: nu
   if (rules.length) tl.fromTo(rules, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.inOut" }, 0);
   if (lines.length)
     tl.fromTo(lines, { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.35, ease: EASE, stagger }, 0.1);
+  // Opacity only (never visibility: hidden), so links and form fields stay reachable by keyboard.
   if (fades.length)
     tl.fromTo(
       fades,
-      { autoAlpha: 0, y: 16 },
-      { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08 },
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 1.1, ease: "power3.out", stagger: 0.08 },
       0.45,
     );
+  // Tabbing into content that has not been scrolled to yet shows it at once.
+  scope.addEventListener("focusin", () => tl.progress(1), { once: true });
   return tl;
 }
 
@@ -32,5 +35,5 @@ export function buildReveal(scope: Element, opts: { delay?: number; stagger?: nu
 export function showRevealed(scope: Element) {
   gsap.set(scope.querySelectorAll('[data-reveal="rule"]'), { scaleX: 1 });
   gsap.set(scope.querySelectorAll('[data-reveal="lines"] .line-mask > span'), { yPercent: 0, y: 0 });
-  gsap.set(scope.querySelectorAll('[data-reveal="fade"]'), { autoAlpha: 1, y: 0 });
+  gsap.set(scope.querySelectorAll('[data-reveal="fade"]'), { opacity: 1, y: 0 });
 }

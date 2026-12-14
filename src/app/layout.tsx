@@ -1,30 +1,28 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Albert_Sans } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
-import Nav from "@/components/Nav";
-import Preloader from "@/components/Preloader";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const albert = Albert_Sans({
+  variable: "--font-albert",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Urban Mark Interior — Design Beyond Walls",
+  // Absolute base for share images; set SITE_URL to the live domain in production.
+  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  title: "Urban Mark Interiors — Architectural interiors, composed in light",
   description:
-    "Urban Mark Interior is a premium interior design studio crafting luxury residential, villa, apartment, commercial, retail, and hospitality interiors.",
+    "Urban Mark Interiors is an interior architecture studio for private residences, villas and hospitality spaces. A walk through the house, room by room.",
+  openGraph: {
+    title: "Urban Mark Interiors",
+    description: "Architectural interiors, composed in light.",
+    images: [{ url: "/images/hero.jpg", width: 1920, height: 1080 }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#171614",
 };
 
 export default function RootLayout({
@@ -33,13 +31,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} h-full`}>
-      <body className="min-h-full bg-black text-warm antialiased">
-        <Preloader />
-        <CustomCursor />
-        <Nav />
-        <SmoothScroll>{children}</SmoothScroll>
-      </body>
+    <html lang="en" className={albert.variable} suppressHydrationWarning>
+      <head>
+        {/* Flags that JS is running so reveal start-states only apply when they can be animated. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

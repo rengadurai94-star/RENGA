@@ -1,30 +1,36 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
-  --color-matte-black: #0a0a0a;
-  --color-charcoal: #17171a;
-  --color-charcoal-2: #1f1f22;
-  --color-warm-white: #f4efe6;
-  --color-warm-white-dim: #d9d2c4;
-  --color-gold: #c3a76a;
-  --color-gold-bright: #e2c98f;
-  --color-gold-dim: #8a774f;
+  --bone: #f3efe8;
+  --paper: #ebe5da;
+  --sand: #d8c9b2;
+  --sand-deep: #b9a384;
+  --oak: #a8825d;
+  --walnut: #5d4433;
+  --charcoal: #252320;
+  --ink: #171614;
 
-  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* horizontal page gutter */
+  --gutter: clamp(1.25rem, 3.2vw, 3.25rem);
+  /* lifts bottom-anchored copy above mobile browser chrome */
+  --chrome: calc(100vh - 100svh);
 }
 
 @theme inline {
-  --color-black: var(--color-matte-black);
-  --color-charcoal: var(--color-charcoal);
-  --color-charcoal-2: var(--color-charcoal-2);
-  --color-warm: var(--color-warm-white);
-  --color-warm-dim: var(--color-warm-white-dim);
-  --color-gold: var(--color-gold);
-  --color-gold-bright: var(--color-gold-bright);
-  --color-gold-dim: var(--color-gold-dim);
+  --color-bone: var(--bone);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-oak: var(--oak);
+  --color-walnut: var(--walnut);
+  --color-charcoal: var(--charcoal);
+  --color-ink: var(--ink);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -32,74 +38,207 @@
 }
 
 html {
-  background: var(--color-matte-black);
-  color-scheme: dark;
+  background: var(--ink);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-matte-black);
-  color: var(--color-warm-white);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
-  cursor: default;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-albert), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-matte-black);
+  background: var(--sand);
+  color: var(--ink);
 }
 
-/* hide native scrollbar; Lenis drives the scroll */
-html {
-  scrollbar-width: none;
-}
-html::-webkit-scrollbar {
-  display: none;
-}
-
-.font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
+@layer base {
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
 }
 
-.tracking-editorial {
-  letter-spacing: 0.28em;
+@layer components {
+/* ------------------------------------------------------------------ type */
+
+.display {
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 
-/* film-grain overlay used across placeholder media */
-.grain {
-  position: relative;
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
+
+.micro {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ reveal primitives
+   Initial hidden states only apply once JS is confirmed (html.js), so content
+   stays visible without JavaScript, and for reduced-motion users. */
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="lines"] .line-mask > span {
+    transform: translate3d(0, 110%, 0);
+  }
+  .js [data-reveal="fade"] {
+    opacity: 0;
+  }
+  .js [data-reveal="rule"] {
+    transform: scaleX(0);
+  }
+}
+
+[data-reveal="rule"] {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-clip {
+    clip-path: inset(26% 34% 26% 34%);
+  }
+  .js .hero-char {
+    transform: translate3d(0, 108%, 0);
+  }
+  .js .hero-fade {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .js .hero-rule {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ------------------------------------------------------------------ media */
+
+.media-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* subtle film grain over photographs for a printed, editorial finish */
 .grain::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -50%;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 160px 160px;
 }
 
-.hairline {
-  border: 1px solid rgba(195, 167, 106, 0.35);
+/* ------------------------------------------------------------------ sticky stack */
+
+.stack-track {
+  position: relative;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.stack-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.animate-marquee {
-  animation: marquee 32s linear infinite;
+@layer components {
+/* ------------------------------------------------------------------ form */
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(243 239 232 / 0.28);
+  border-radius: 0;
+  padding: 0.85rem 0 0.75rem;
+  color: var(--bone);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 300;
+  transition: border-color 0.4s var(--ease-out);
 }
+
+.field::placeholder {
+  color: rgb(243 239 232 / 0.45);
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--bone);
+}
+
+.field[aria-invalid="true"] {
+  border-bottom-color: #e3a58f;
+}
+
+textarea.field {
+  resize: none;
+}
+
+}
+
+/* ------------------------------------------------------------------ misc */
 
 .no-scrollbar {
   scrollbar-width: none;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

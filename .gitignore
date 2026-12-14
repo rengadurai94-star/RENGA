@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# placeholder render tooling
+/scripts/placeholder-renders/.venv/
+__pycache__/

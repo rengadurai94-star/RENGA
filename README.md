@@ -1,16 +1,18 @@
 # Urban Mark Interiors
 
 A single-page, scroll-told website for **Urban Mark Interiors**. The house is
-walked room by room: each space is a full-screen photograph with an oversized
-title set over it. As you scroll, each room slides over the last one, which
-settles back into the dark. The studio, the work, the services and the
-enquiry form follow on the same page.
+walked room by room as one continuous film that the scroll controls: a
+full-screen stage stays in place while each room drifts slowly forward and the
+next one dissolves in over it, titles rising into place. Stop scrolling and the
+film holds on that frame; scroll back and it plays in reverse. The studio, the
+work, the services and the enquiry form follow as normal scrolling sections.
 
 ```
 01 Hero        05 The Primary Suite   09 About Urban Mark
-02 Living      06 The Garden Room     10 Featured Projects   (horizontal rail)
-03 Dining      07 The Bath            11 Our Services        (pinned index)
+02 Living      06 The Garden Room     10 Featured Projects   (vertical gallery)
+03 Dining      07 The Bath            11 Our Services        (scroll-driven index)
 04 Kitchen     08 The Grand View      12 Contact / Start your project
+└──────── 01–08: one pinned, scroll-scrubbed stage ────────┘
 ```
 
 ## Run it
@@ -34,8 +36,8 @@ node scripts/build-static-preview.mjs   # writes .next-preview/
 Builds a self-contained copy that runs from any folder or sub-path, with no
 server: open `.next-preview/index.html` through any static host. This is the
 copy behind the shareable prototype link. It has no enquiry endpoint, so the
-form validates but tells the visitor it was not sent. Images that are not
-rendered yet are filled with stand-ins in that copy only.
+form validates but tells the visitor it was not sent. Any image that is
+missing is filled with a stand-in in that copy only.
 
 Requires Node 20+. Built on Next.js 16 (App Router), React 19, Tailwind CSS v4,
 GSAP 3 with ScrollTrigger, Lenis and Framer Motion. The typeface is
@@ -45,15 +47,16 @@ Albert Sans, served through `next/font`.
 
 | Piece | What it does |
 | --- | --- |
-| `StackChapter` | The room "chapters". Each one is a tall track holding a `position: sticky` panel. The next panel slides up over the current one while the current one scales back and dims. On scroll, the photograph drifts and settles (scale and parallax), and the title reveals line by line. |
+| `Showcase` | Scenes 01–08. One full-screen stage is pinned with ScrollTrigger over a tall track, and a single timeline is scrubbed by the scroll position (`scrub: 1`). Every photograph is layered in the stage. Each keeps moving slowly forward while on screen; the next one dissolves in over it, the living room through an opening doorway and the grand view through a widening window (clip-path). Titles step back and rise in with the scroll. Nothing plays on a timer. The pacing lives in three constants at the top of the file: `MOVE` (one transition), `HOLD` (a room on stage) and `TAIL`, all in screen heights; the camera move per room is in `CAMERA`. Invisible anchors on the track keep the menu, the rail and `#living`-style links working. |
 | `ScrollProvider` | Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync. It also tracks the active section, the header theme (light or dark) and page progress. On touch devices the browser's native scrolling is left alone. |
 | `SiteHeader` | Fixed minimal header: the wordmark, four anchors, "Start a project", a progress hairline, and a full-screen menu below 1024px. |
-| `SectionIndicator` | The 01–12 rail on the right edge, with a rolling section counter at the bottom left. Every tick is a button that scrolls to its section. |
-| `Projects` | Desktop: vertical scroll drives a horizontal rail of projects. Tablet and phone: a stacked list with reveals. |
-| `Services` | A pinned stage whose background photograph cross-fades as each service becomes active. |
+| `SectionIndicator` | The 01–12 rail on the right edge, with a rolling section counter at the bottom left while the house film is on screen. Every tick is a button that scrolls to its section. |
+| `Projects` | A staggered vertical gallery. Each photograph opens from a slightly smaller frame and drifts within it, in step with the scroll. |
+| `Services` | Holds on screen while you scroll through five services; the scroll dissolves the photographs, brightens each title and trades the notes. Section text everywhere reveals with the scroll (`scrubReveal`), not on a timer. |
 
-With `prefers-reduced-motion: reduce`, smooth scrolling and every scroll
-animation are switched off and all content is shown in its final state. If
+With `prefers-reduced-motion: reduce`, smooth scrolling is off, the house
+film becomes plain dissolves with no camera or text movement, and the other
+sections show their content in its final state. If
 JavaScript doesn't run, everything is still visible: the hidden start states
 apply only once an inline script has added the `js` class.
 
@@ -154,8 +157,8 @@ src/
     ScrollProvider.tsx    Lenis + active-section state
     SiteHeader.tsx        header, progress line, mobile menu
     SectionIndicator.tsx  right rail + section counter
-    StackChapter.tsx      sticky full-screen chapter (rooms + hero)
-    Hero.tsx  SpaceChapter.tsx  About.tsx  Projects.tsx  Services.tsx  Contact.tsx
+    Showcase.tsx          01–08: the pinned, scroll-scrubbed house film
+    About.tsx  Projects.tsx  Services.tsx  Contact.tsx
     ArtImage.tsx          art-directed <picture> via next/image
   content/site.ts         all copy and image references
   lib/                    gsap setup, reveal timelines, enquiry validation

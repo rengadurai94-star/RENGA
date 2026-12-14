@@ -18,7 +18,7 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const q = gsap.utils.selector(document.getElementById(hero.id));
-        const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+        const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
         tl.fromTo(
           q(".hero-clip"),
           { clipPath: "inset(26% 34% 26% 34%)" },
@@ -41,6 +41,23 @@ export default function Hero() {
           ease: "none",
           scrollTrigger: { trigger: `#${hero.id}`, start: "top top", end: "+=25%", scrub: true },
         });
+
+        // Open the frame once the photograph is ready (or after a short grace period),
+        // so the reveal never unveils an empty tone on a slow connection.
+        const img = q(".hero-img img")[0] as HTMLImageElement | undefined;
+        if (!img || img.complete) {
+          tl.play();
+          return;
+        }
+        const start = () => tl.play();
+        const timer = window.setTimeout(start, 1600);
+        img.addEventListener("load", start, { once: true });
+        img.addEventListener("error", start, { once: true });
+        return () => {
+          window.clearTimeout(timer);
+          img.removeEventListener("load", start);
+          img.removeEventListener("error", start);
+        };
       });
     },
     { scope: root },

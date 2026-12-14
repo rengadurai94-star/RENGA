@@ -496,7 +496,8 @@ def scene_bath(cam="main"):
     olive_tree("ctree", (W / 2 + 0.6, D + 2.8, 0), 3.6, 1.7, seed=73, leaf_mat=m["olive"], bark_mat=m["bark"],
                n_leaves=26000, trunk_r=0.1, leaf=(0.09, 0.03))
     cs = [(W / 2 + x, D + 4.4, 0.5, 0.6, 0.4, 0.6) for x in [k * 0.8 - 4 for k in range(11)]]
-    foliage_mesh("chedge", cs, 9000, (0.06, 0.03), m["hedge"], 0.15, 5)
+    foliage_mesh("chedge", cs, 18000, (0.06, 0.03), m["hedge"], 0.15, 5)
+    box("chedge_core", (8.4, 0.62, 0.95), (W / 2, D + 4.4, 0.47), mat_simple("#27301F", 0.95), 0.05, 2)
     plane("ground", 300, 300, (0, 160, -0.1), m["ground"])
     world_sky(55, 0, strength=0.6, sun_disc=False)
     sun(55, 75, strength=5.0, color="#FFE8CC", angle_deg=0.7)

@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-coal: #111111;
+  --color-white: #ffffff;
+  --color-ash: #a0a0a0;
+  --color-gold: #ffc43d;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --ease-forge: cubic-bezier(0.16, 1, 0.3, 1);
+  --spacing-gutter: clamp(1.125rem, 2.8vw, 3rem);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #000;
+  scrollbar-width: thin;
+  scrollbar-color: #ffc43d #000;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ffc43d;
+  color: #000;
+}
+
+/* text fields signal focus with their gold rule and label instead */
+:focus-visible:not(input, textarea) {
+  outline: 3px solid #ffc43d;
+  outline-offset: 4px;
+}
+[data-surface='gold'] :focus-visible {
+  outline-color: #000;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+/* The brand pointer replaces the system one only while it is running. */
+html.has-pointer :is(body, a, button, label) {
+  cursor: none;
+}
+
+/* Headline voice: heavy, wide and tight. Sizes are set where it is used. */
+@utility display {
+  font-weight: 800;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+}
+
+/* The logo's vertical bar, reused as the marker for small labels. */
+@utility barred {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  &::before {
+    content: '';
+    width: 3px;
+    height: 1.15em;
+    background: currentColor;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes rise-loop {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes sink-loop {
+  from {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // Separate Vite project with its own tooling:
+    "brand-forge/**",
     "next-env.d.ts",
   ]),
 ]);

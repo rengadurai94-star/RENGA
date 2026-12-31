@@ -5,10 +5,24 @@ const DRAFT = 'breal-enquiry-draft'
 
 export const emptyEnquiry: Enquiry = { name: '', email: '', company: '', services: [], project: '' }
 
-/** Returns 'sent' once an endpoint accepts it, or 'prototype' when none is configured. */
-export async function sendEnquiry(enquiry: Enquiry): Promise<'sent' | 'prototype'> {
+/**
+ * Returns 'sent' once an endpoint accepts it, or 'prototype' when none is configured.
+ * Sent as an ordinary form post: browsers check JSON posts with the receiver first, and webhooks often refuse that check.
+ * `trap` is a field people never see. It is passed on, not dropped here, so a real enquiry can never vanish silently.
+ */
+export async function sendEnquiry(enquiry: Enquiry, trap = ''): Promise<'sent' | 'prototype'> {
   if (!ENDPOINT) return 'prototype'
-  const response = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(enquiry) })
+  const name = enquiry.name.trim()
+  const body = new URLSearchParams({
+    name,
+    email: enquiry.email.trim(),
+    company: enquiry.company.trim(),
+    services: enquiry.services.join(', '),
+    project: enquiry.project.trim(),
+    _subject: `New enquiry from ${name}`,
+    _gotcha: trap,
+  })
+  const response = await fetch(ENDPOINT, { method: 'POST', headers: { Accept: 'application/json' }, body, signal: AbortSignal.timeout(15_000) })
   if (!response.ok) throw new Error(`Enquiry failed: ${response.status}`)
   return 'sent'
 }

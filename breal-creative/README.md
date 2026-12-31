@@ -33,6 +33,7 @@ pointer, opens the gold section, rides the process wheel and becomes the send bu
 
 1. Replace the placeholder email, phone, address and social links in `src/data/site.ts`.
 2. Set `VITE_FORM_ENDPOINT` (see `.env.example`). Until then the form validates but sends nothing, and says so.
+   It posts `name`, `email`, `company`, `services`, `project`, `_subject` and `_gotcha` (a hidden spam trap: a real person leaves it empty).
 3. Swap the eight studio concepts for client case studies in `PROJECTS`. All imagery was made for this site.
 
 Reduced-motion preferences are respected, and the hero falls back to a still image without WebGL.

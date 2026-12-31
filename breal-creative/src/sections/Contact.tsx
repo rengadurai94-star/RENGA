@@ -58,9 +58,10 @@ export function Contact() {
     setErrors(found)
     const first = (['name', 'email', 'services', 'project'] as const).find((key) => found[key])
     if (first) return document.getElementById(`field-${first}`)?.focus()
+    const trap = String(new FormData(event.currentTarget).get('_gotcha') ?? '')
     setStatus('sending')
     try {
-      setStatus(await sendEnquiry(form))
+      setStatus(await sendEnquiry(form, trap))
       setForm(emptyEnquiry)
       saveDraft(null)
     } catch {
@@ -115,6 +116,7 @@ export function Contact() {
             </motion.div>
           ) : (
             <motion.form key="form" noValidate onSubmit={submit} className="contents" exit={{ opacity: 0 }}>
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
               <div className="space-y-12 lg:col-span-8">
                 <div className="grid gap-12 lg:grid-cols-2 lg:gap-6">
                   <Rise className="group">

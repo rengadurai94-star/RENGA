@@ -75,7 +75,7 @@ export function Forge({ live, onImpact }: Props) {
   return (
     <div ref={wrap} className="absolute inset-0" onClick={() => scene.current?.strike()}>
       {failed ? (
-        <img src={fallback} alt="" className="absolute inset-0 size-full object-cover object-[70%_50%] mix-blend-screen lg:object-center" />
+        <img src={fallback} alt="" className="absolute inset-0 size-full object-cover object-[70%_50%] mix-blend-screen lg:object-center portrait:top-[20%] portrait:h-[74%] portrait:object-[88%_50%]" />
       ) : (
         <canvas ref={canvas} className="size-full" aria-hidden />
       )}
